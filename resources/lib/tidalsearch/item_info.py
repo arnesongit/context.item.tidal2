@@ -118,8 +118,8 @@ def getGuiListItem(focusId, pos):
     # Patterns to remove from Colored Labels
     #patterns = [ '\[COLOR \w+\]', '\[\/COLOR\]', '\[\/?B\]', '\[\/?I\]', '\[\/?LIGHT\]',
     #             '\[\/?UPPERCASE\]','\[\/?LOWERCASE\]', '\[\/?CAPITALIZE\]', '\[CR\]',
-    patterns = [ '\[[^]]*\]', '\(\d+\)',
-                '\(\s*Explicit\s*\)', '\(\s*Album Version\s*\)', '\(Stream locked\)', '\(Stream gesperrt\)' ]
+    patterns = [ r'\[[^]]*\]', r'\(\d+\)',
+                r'\(\s*Explicit\s*\)', r'\(\s*Album Version\s*\)', r'\(Stream locked\)', r'\(Stream gesperrt\)' ]
     resubs = [re.compile(pattern) for pattern in patterns]
     coloredLabels = [ 'Label', 'Artist', 'Title', 'Album', 'AlbumArtist' ]
     # Get all Labels
@@ -143,20 +143,14 @@ def getGuiListItem(focusId, pos):
 
     # Extract TIDAL Track-ID from comment, if set
     try:
-        if PY2:
-            match = re.match('.*track_id=(\d+).*', item.get('Comment'), re.IGNORECASE)
-        else:
-            match = re.match('.*track_id=(\d+).*', item.get('Comment'), re.RegexFlag.IGNORECASE)
+        match = re.match(r'.*track_id=(\d+).*', item.get('Comment'), re.IGNORECASE)
         item['track_id'] = match.group(1).strip()
         itemType = 'music'
     except:
         pass
     # Extract TIDAL Video-ID from comment, if set
     try:
-        if PY2:
-            match = re.match('.*video_id=(\d+).*', item.get('PlotOutline'), re.IGNORECASE)
-        else:
-            match = re.match('.*video_id=(\d+).*', item.get('PlotOutline'), re.RegexFlag.IGNORECASE)
+        match = re.match(r'.*video_id=(\d+).*', item.get('PlotOutline'), re.IGNORECASE)
         item['video_id'] = match.group(1).strip()
         itemType = 'video'
     except:

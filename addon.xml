@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="context.item.tidal2" name="TIDAL2 Search" version="0.2.6" provider-name="arneson">
+<addon id="context.item.tidal2" name="TIDAL2 Search" version="0.2.7" provider-name="arneson">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="script.module.requests"/>
@@ -27,10 +27,8 @@
     <license>GNU GENERAL PUBLIC LICENSE. Version 3, 29 June 2007</license>
     <forum></forum>
     <source>https://github.com/arnesongit/context.item.tidal2</source>
-    <news>v0.2.6 (2024-10-03)
-- Removed MQA and Sony 360 from the UI
-- New context menu item "Move items ..." to select multiple playlist items using a search string
-  to move them to a different playlist.
+    <news>v0.2.7 (2026-12-02)
+- Fixed some regular expression strings for python compatibility
     </news>
     <assets>
       <icon>resources/icon.png</icon>

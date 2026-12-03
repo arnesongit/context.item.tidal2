@@ -1,3 +1,6 @@
+v0.2.7 (2026-12-02)
+- Fixed some regular expression strings for python compatibility
+
 v0.2.6 (2024-10-03)
 - Removed MQA and Sony 360 from the UI
 - New context menu item "Move items ..." to select multiple playlist items using a search string

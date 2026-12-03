@@ -140,10 +140,7 @@ class FuzzySession(TidalSession):
     def matchFeaturedArtist(self, text):
         # Extract Featured Artist from text
         try:
-            if PY2:
-                p = re.compile('.*f(ea)?t\.?\s*(\S+[\s\S&]+).*', re.IGNORECASE)
-            else:
-                p = re.compile('.*f(ea)?t\.?\s*(\S+[\s\S&]+).*', re.RegexFlag.IGNORECASE)
+            p = re.compile(r'.*f(ea)?t\.?\s*(\S+[\s\S&]+).*', re.IGNORECASE)
             m = p.match(text)
             return m.group(2).strip().lower()
         except:
@@ -155,15 +152,12 @@ class FuzzySession(TidalSession):
         # Remove Featured from text
         #txt = txt.split(' ft.')[0].split(' ft ')[0].split('(ft.')[0].split('(ft ')[0].split(' feat')[0].split('(feat')[0]
         # p = re.compile('\(?f(ea)?t\.?\s*\w+[\s\w&]+\)?', re.IGNORECASE)
-        if PY2:
-            p = re.compile('\(?f(ea)?t\.?\s*\S+[\s\S&]+\)?', re.IGNORECASE)
-        else:
-            p = re.compile('\(?f(ea)?t\.?\s*\S+[\s\S&]+\)?', re.RegexFlag.IGNORECASE)
+        p = re.compile(r'\(?f(ea)?t\.?\s*\S+[\s\S&]+\)?', re.IGNORECASE)
         txt = p.sub('', txt)
         # Remove Explicit text
-        txt = re.sub('\(Explicit\)', '', txt)
+        txt = re.sub(r'\(Explicit\)', '', txt)
         # Remove Video resolution tags like (1080i) or (720p)
-        txt = re.sub('\(\d{3,4}[p|i|P|I]\)', '', txt)
+        txt = re.sub(r'\(\d{3,4}[p|i|P|I]\)', '', txt)
         # Remove text with brackets
         #txt = re.sub('\[.*\]', '', txt)
         #txt = re.sub('\(.*\)', '', txt)
@@ -271,7 +265,7 @@ class FuzzySession(TidalSession):
     def cleanupText(self, data):
         data = data.replace('\\', '_')
         data = data.replace('/', '_')
-        data = re.sub('\s?&\s?', ' and ', data)
+        data = re.sub(r'\s?&\s?', ' and ', data)
         return data
 
     def export_artist_nfo(self, artist_id):

@@ -34,10 +34,10 @@ from .fuzzywuzzy import fuzz
 #------------------------------------------------------------------------------
 
 # Patterns to remove from Labels
-PATTERNS = [ '\[COLOR \w+\]', '\[\/COLOR\]', '\[\/?B\]', '\[\/?I\]', '\[\/?LIGHT\]',
-             '\[\/?UPPERCASE\]','\[\/?LOWERCASE\]', '\[\/?CAPITALIZE\]', '\[CR\]',
-             '\(\s*Explicit\s*\)', '\(\s*Album Version\s*\)', '\(Stream locked\)', '\(Stream gesperrt\)',
-              '\(?f(ea)?t\.?\s*\w+[\s\w]+\)?']
+PATTERNS = [ r'\[COLOR \w+\]', r'\[\/COLOR\]', r'\[\/?B\]', r'\[\/?I\]', r'\[\/?LIGHT\]',
+             r'\[\/?UPPERCASE\]', r'\[\/?LOWERCASE\]', r'\[\/?CAPITALIZE\]', r'\[CR\]',
+             r'\(\s*Explicit\s*\)', r'\(\s*Album Version\s*\)', r'\(Stream locked\)', r'\(Stream gesperrt\)',
+             r'\(?f(ea)?t\.?\s*\w+[\s\w]+\)?']
 
 
 def cleanupText(txt):
